@@ -1,26 +1,11 @@
-# FEARPONG – digitale Bierdeckel
+# FEARPONG – Version 3
 
-Statische Website ohne Backend, Framework oder externe Dienste.
-
-## GitHub Pages
-
-1. Repository erstellen (z. B. `fearpong`).
-2. Alle Dateien aus dem ZIP ins Hauptverzeichnis hochladen.
-3. Unter Settings → Pages → Build and deployment → Deploy from a branch `main` und `/ (root)` auswählen und speichern.
-4. Die dort angezeigte Website öffnen, normalerweise `https://DEINNAME.github.io/fearpong/`.
+Alle Dateien aus dem ZIP ins Hauptverzeichnis des GitHub-Pages-Repositories kopieren. In Settings → Pages gegebenenfalls main / (root) aktivieren.
 
 ## Fragenkatalog
 
-Für alle Besucher: `questions.txt` im Repository ersetzen. UTF-8, eine Frage pro Zeile. Leere Zeilen werden ignoriert. Nach Veröffentlichung und Neuladen gilt der neue Katalog, sofern kein lokaler Katalog gespeichert ist.
+Ausschließlich `questions.txt` im Repository wird geladen (UTF-8, eine Frage pro Zeile). Nach Veröffentlichung und Neuladen gilt der neue Katalog. Doppelte Texte und leere Zeilen werden entfernt. Der mitgelieferte Katalog wurde nicht geändert. Es gibt keine Dateiauswahl, keinen Drag-and-drop-Import und keine lokal gespeicherten Kataloge. Bei fehlender oder ungültiger Datei wird eine Fehlermeldung im Bierdeckel angezeigt und Skip bleibt deaktiviert.
 
-Nur für das eigene Gerät: In der Website Katalog → Datei auswählen. TXT oder JSON werden unterstützt. Die Datei wird im Browser gelesen und lokal gespeichert, sofern möglich. Kein Upload an einen Server, keine Synchronisierung. Unter Katalog → Website-Katalog laden wieder zur öffentlichen Datei wechseln.
+Die Spieloberfläche besteht nur aus dem Bierdeckel und Skip. Antippen, Skip oder Leertaste ziehen eine zufällige Frage. Jede Frage erscheint einmal pro Runde. Danach beginnt automatisch eine neue Runde. Die Nummer ist die Position im Katalog.
 
-JSON-Beispiel: `["Was ist dein Lieblingssong?", "Imitiere eine Person aus der Runde."]` oder `{ "questions": ["Frage 1", "Frage 2"] }`.
-
-Doppelte Texte werden entfernt. Maximal 5.000 Fragen, 600 Zeichen pro Frage, 1 MB pro lokaler Datei. Beim Start wird sofort eine zufällige Frage angezeigt. Tippen auf den Bierdeckel, Button oder Leertaste zieht die nächste. Ohne Wiederholung (Standard) erscheint jede Frage genau einmal je Runde. Der Katalog wird gespeichert; die Runde beginnt nach Neuladen neu. Die Nummer ist die Position im Katalog, nicht die Zugreihenfolge. Alle Aufgaben sind freiwillig.
-
-## Lokal testen
-
-Im Ordner `python -m http.server 8000` starten und `http://localhost:8000` öffnen. Bei direktem Öffnen der index.html blockieren Browser oft das automatische Laden der TXT-Datei; diese dann manuell über Katalog auswählen.
-
-Mitgeliefert ist ein kurzer, teilweise angepasster Beispielkatalog, nicht die vollständige PDF-Liste.
+Lokal: `python -m http.server 8000` im Ordner starten und http://localhost:8000 öffnen. Direktes Öffnen der HTML-Datei kann das Laden des Katalogs durch den Browser verhindern.

@@ -1,6 +1,25 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f5"><title>FEARPONG – Der digitale Bierdeckel</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
-<body><main class="game"><header><span class="brand">FEARPONG</span><button id="settings" class="quiet" aria-haspopup="dialog">☰ &nbsp; Katalog</button></header>
-<section class="play" aria-label="Bierdeckel ziehen"><div class="wrap"><button id="coaster" class="coaster" aria-label="Nächsten Bierdeckel ziehen" disabled><span id="number" class="number">–</span><span class="rule"></span><span class="question-area"><span id="question">Fragenkatalog wird geladen …</span></span><span class="signature">FEARPONG</span></button></div>
-<div class="actions"><button id="next" class="draw" disabled>Nächster Bierdeckel <span aria-hidden="true">→</span></button><p id="counter"></p><p class="hint">Tippe auf den Bierdeckel oder nutze die Leertaste.</p><p id="announce" class="sr" role="status" aria-live="polite"></p></div></section><footer>Alles freiwillig. Jede Aufgabe darf übersprungen werden.</footer></main>
-<dialog id="catalog" aria-labelledby="title"><div class="dialog-head"><h1 id="title">Fragenkatalog</h1><button id="close" class="quiet close" aria-label="Schließen">×</button></div><p id="source" class="source">Kein Katalog geladen.</p><p>Wähle eine eigene TXT-Datei (eine Frage pro Zeile) oder JSON-Datei. Deine Datei bleibt auf diesem Gerät.</p><label class="upload" for="file">Datei auswählen <small>TXT / JSON</small></label><input id="file" class="sr" type="file" accept=".txt,.json,text/plain,application/json"><p id="message" role="status"></p><label class="toggle"><input id="repeats" type="checkbox" checked> Fragen erst nach einer vollständigen Runde wiederholen</label><div class="dialog-actions"><button id="restart" class="secondary">Runde zurücksetzen</button><button id="default" class="secondary">Website-Katalog laden</button><a href="questions.txt" download>Beispielkatalog herunterladen</a></div></dialog></body></html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>FEARPONG – Der digitale Bierdeckel</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <div class="wrap">
+      <button id="coaster" class="coaster" aria-label="Nächsten Bierdeckel ziehen" disabled>
+        <span id="number" class="number">–</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="question-area"><span id="question">Fragen werden geladen …</span></span>
+        <span class="signature">FEARPONG</span>
+      </button>
+    </div>
+    <button id="next" class="draw" disabled>Skip</button>
+    <p id="announce" class="sr" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
