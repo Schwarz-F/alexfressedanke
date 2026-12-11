@@ -1,25 +1,56 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
-  <title>FEARPONG – Der digitale Bierdeckel</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>FEARPONG</title>
+<style>
+:root{color-scheme:light;--bg:#faf9f5;--paper:#f5f0e3;--edge:#ccc4ad;--gold:#ab881b;--ink:#806213;--button:#8c6e14;--button-text:#fffaf0;--layer1:#d9d0b8;--layer2:#e4dcc7;--shadow:#54432040;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#181715;--paper:#292722;--edge:#575044;--gold:#d8b653;--ink:#ebd18c;--button:#d8b653;--button-text:#231b0b;--layer1:#211f1a;--layer2:#151410;--shadow:#0009}
+*{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default}button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.game{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.8vh,28px);padding:56px 18px max(24px,env(safe-area-inset-bottom))}
+.coaster{display:block;position:relative;width:min(100%,500px,max(180px,calc(100svh - 155px)));aspect-ratio:1;flex:none;border:1px solid var(--edge);border-radius:7%;background:var(--paper);color:var(--ink);box-shadow:0 2px 0 var(--layer1),0 5px 0 var(--layer2),0 18px 35px -15px var(--shadow);padding:0;text-align:center;container-type:inline-size;font-family:Arial,Helvetica,sans-serif}
+.number{position:absolute;top:11.5%;left:0;right:0;color:var(--gold);font-size:clamp(28px,6vw,52px);font-size:10.4cqw;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.rule{position:absolute;top:26.65%;width:18%;height:1px;background:var(--gold);left:41%}
+.question-area{position:absolute;inset:30% 8% 15%;display:flex;align-items:center;justify-content:center;min-height:0}
+#question{display:block;width:100%;font-size:clamp(15px,4vw,25px);font-weight:600;line-height:1.4;letter-spacing:normal;overflow-wrap:anywhere;white-space:pre-line;font-stretch:normal}
+.signature{position:absolute;bottom:5.5%;left:0;right:0;color:var(--gold);font-size:12px;font-size:2.55cqw;line-height:1;letter-spacing:.025em}
+.draw{display:block;width:144px;max-width:100%;min-height:48px;flex:none;background:var(--button);color:var(--button-text);border:1px solid var(--button);border-radius:9px;padding:12px 20px;font-size:16px;font-weight:600}.draw:disabled{opacity:.55}.draw:hover:not(:disabled){filter:brightness(.93)}
+.theme{position:fixed;z-index:2;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:42px;height:42px;display:grid;place-items:center;background:transparent;color:var(--ink);border:0;border-radius:50%}.theme:hover{background:var(--paper)}.theme svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.theme [hidden]{display:none}
+.coaster.deal{animation:deal .22s ease-out}@keyframes deal{from{opacity:.5;transform:translateY(4px) scale(.99)}to{opacity:1;transform:none}}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-height:500px) and (orientation:landscape){.game{flex-direction:row;gap:28px;padding:16px 58px 16px 16px}.coaster{width:min(500px,60vw,calc(100svh - 36px))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main class="game">
-    <div class="wrap">
-      <button id="coaster" class="coaster" aria-label="Nächsten Bierdeckel ziehen" disabled>
-        <span id="number" class="number">–</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="question-area"><span id="question">Fragen werden geladen …</span></span>
-        <span class="signature">FEARPONG</span>
-      </button>
-    </div>
-    <button id="next" class="draw" disabled>Skip</button>
-    <p id="announce" class="sr" role="status" aria-live="polite"></p>
-  </main>
+<button id="theme" class="theme" type="button" aria-label="Darkmode aktivieren" title="Darkmode aktivieren"><svg id="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg><svg id="sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg></button>
+<main class="game">
+<button id="coaster" class="coaster" type="button" aria-label="Nächsten Bierdeckel ziehen" disabled><span id="number" class="number">–</span><span class="rule" aria-hidden="true"></span><span class="question-area"><span id="question">Fragen werden geladen …</span></span><span class="signature">FEARPONG</span></button>
+<button id="next" class="draw" type="button" disabled>Skip</button>
+<p id="announce" class="sr" role="status" aria-live="polite"></p>
+</main>
+<script>
+'use strict';
+(() => {
+const $=id=>document.getElementById(id);
+const coaster=$('coaster'), number=$('number'), question=$('question'), next=$('next'), announce=$('announce'), theme=$('theme');
+const system=matchMedia('(prefers-color-scheme: dark)');
+let preference=null;
+try {const saved=localStorage.getItem('fearpong-theme'); if(saved==='light'||saved==='dark') preference=saved;} catch {}
+function applyTheme(){const dark=(preference??(system.matches?'dark':'light'))==='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('moon').toggleAttribute('hidden',dark);$('sun').toggleAttribute('hidden',!dark);const label=dark?'Hellmodus aktivieren':'Darkmode aktivieren';theme.setAttribute('aria-label',label);theme.title=label;document.querySelector('meta[name="theme-color"]').content=dark?'#181715':'#faf9f5';}
+applyTheme();theme.addEventListener('click',()=>{preference=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('fearpong-theme',preference);}catch{}applyTheme();});system.addEventListener?.('change',applyTheme);
+let cards=[], remaining=[], current=-1;
+function parse(text){const list=[...new Set(text.replace(/^\uFEFF/,'').split(/\r\n|\n|\r/).map(x=>x.replace(/^\s*\d+[.)]\s+/,'').trim()).filter(Boolean))];if(!list.length)throw Error('Leere questions.txt');if(list.length>5000||list.some(x=>x.length>600))throw Error('Ungültige Kataloggröße');return list;}
+function fit(){const area=question.parentElement;if(!area.clientHeight)return;let px=coaster.clientWidth*.052;question.style.fontSize=px+'px';while((question.scrollHeight>area.clientHeight||question.scrollWidth>area.clientWidth+1)&&px>7){px-=.5;question.style.fontSize=px+'px';}}
+function draw(){if(!cards.length)return;if(!remaining.length)remaining=cards.map((_,i)=>i);const candidates=remaining.length>1?remaining.filter(i=>i!==current):remaining;current=candidates[Math.floor(Math.random()*candidates.length)];remaining=remaining.filter(i=>i!==current);number.textContent=String(current+1);question.textContent=cards[current];announce.textContent=`Bierdeckel ${current+1}. ${cards[current]}`;coaster.classList.remove('deal');void coaster.offsetWidth;coaster.classList.add('deal');fit();}
+coaster.addEventListener('click',draw);next.addEventListener('click',draw);
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&cards.length&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.shiftKey&&!['BUTTON','INPUT','A','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();draw();}});
+if('ResizeObserver'in window)new ResizeObserver(fit).observe(coaster);else window.addEventListener('resize',fit);
+async function load(){try{if(!['http:','https:'].includes(location.protocol))throw Error('Bitte über einen Webserver öffnen.');const url=new URL('./questions.txt',location.href);if(url.origin!==location.origin||!['http:','https:'].includes(url.protocol))throw Error('Ungültige Katalogadresse');const response=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error('HTTP '+response.status);if(/text\/html/i.test(response.headers.get('content-type')||''))throw Error('HTML statt questions.txt erhalten');const text=await response.text();if(/^\s*(?:<!doctype\s+html|<html\b)/i.test(text))throw Error('HTML statt questions.txt erhalten');cards=parse(text);coaster.disabled=next.disabled=false;draw();}catch(err){console.error('FEARPONG: Fragenkatalog',err);question.textContent=location.protocol==='file:'?'Bitte über die Website oder einen lokalen Webserver öffnen.':'Fragenkatalog konnte nicht geladen werden.';announce.textContent=question.textContent;fit();}}
+load();
+})();
+</script>
 </body>
 </html>
